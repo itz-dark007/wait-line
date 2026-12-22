@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waitline — Why the other line always moves faster.</title>
+  <meta name="description" content="An interactive visual essay about why waiting lines feel slower than they are.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="essay">
+    <header class="hero">
+      <p class="hero-kicker">An interactive visual essay</p>
+      <h1 class="hero-title">Waitline</h1>
+      <p class="hero-subtitle">Why the other line always moves faster.</p>
+    </header>
+
+    <section class="chapter-card" id="chapter-1" aria-labelledby="chapter-1-heading">
+      <p class="chapter-label">Chapter 1</p>
+      <h2 id="chapter-1-heading">One Line vs. Many Lines</h2>
+      <p>
+        Two shops serve the same number of people with the same number of cashiers.
+        Placeholder text for the chapter that compares a single serpentine queue with separate parallel lanes.
+      </p>
+      <figure class="sim-frame">
+        <canvas
+          class="sim"
+          width="640"
+          height="320"
+          aria-label="Simulation canvas for One Line vs. Many Lines"
+        ></canvas>
+      </figure>
+      <div class="controls"></div>
+    </section>
+
+    <section class="chapter-card" id="chapter-2" aria-labelledby="chapter-2-heading">
+      <p class="chapter-label">Chapter 2</p>
+      <h2 id="chapter-2-heading">The Lane-Hopper's Curse</h2>
+      <p>
+        Switching to a shorter line feels clever right up until the moment your old lane surges ahead.
+        Placeholder text exploring why impatience and variance conspire against lane hoppers.
+      </p>
+      <figure class="sim-frame">
+        <canvas
+          class="sim"
+          width="640"
+          height="320"
+          aria-label="Simulation canvas for The Lane-Hopper's Curse"
+        ></canvas>
+      </figure>
+      <div class="controls"></div>
+    </section>
+
+    <section class="chapter-card" id="chapter-3" aria-labelledby="chapter-3-heading">
+      <p class="chapter-label">Chapter 3</p>
+      <h2 id="chapter-3-heading">Burstiness (Clumps vs. Steady Flow)</h2>
+      <p>
+        Even when the average arrival rate stays flat, a sudden cluster of customers creates a jam that lingers.
+        Placeholder text comparing rhythmic arrivals against random bursts.
+      </p>
+      <figure class="sim-frame">
+        <canvas
+          class="sim"
+          width="640"
+          height="320"
+          aria-label="Simulation canvas for Burstiness (Clumps vs. Steady Flow)"
+        ></canvas>
+      </figure>
+      <div class="controls"></div>
+    </section>
+
+    <section class="chapter-card" id="chapter-4" aria-labelledby="chapter-4-heading">
+      <p class="chapter-label">Chapter 4</p>
+      <h2 id="chapter-4-heading">Beat the Bottleneck</h2>
+      <p>
+        Every line moves only as fast as its slowest step, and small delays near full capacity compound rapidly.
+        Placeholder text introducing how service time and utilization shape wait times.
+      </p>
+      <figure class="sim-frame">
+        <canvas
+          class="sim"
+          width="640"
+          height="320"
+          aria-label="Simulation canvas for Beat the Bottleneck"
+        ></canvas>
+      </figure>
+      <div class="controls"></div>
+    </section>
+
+    <section class="chapter-card" id="chapter-5" aria-labelledby="chapter-5-heading">
+      <p class="chapter-label">Chapter 5</p>
+      <h2 id="chapter-5-heading">Cafe Sandbox</h2>
+      <p>
+        Put all the knobs in one place and run your own tiny corner cafe.
+        Placeholder text for the open-ended playground combining queue layout, arrivals, and staffing.
+      </p>
+      <figure class="sim-frame">
+        <canvas
+          class="sim"
+          width="640"
+          height="320"
+          aria-label="Simulation canvas for Cafe Sandbox"
+        ></canvas>
+      </figure>
+      <div class="controls"></div>
+    </section>
+
+    <footer class="essay-footer">
+      <p>Waitline — built with plain HTML, CSS, and JavaScript.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
