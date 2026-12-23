@@ -60,7 +60,90 @@ if (ch1Canvas && ch1Controls) {
   sims.push(ch1Sim);
 }
 
-document.querySelectorAll(".chapter-card:not(#chapter-1) canvas.sim").forEach((canvas) => {
+// Chapter 2: One Line vs. Many Lines
+const ch2Card = document.getElementById("chapter-2");
+const ch2Canvas = ch2Card?.querySelector("canvas.sim");
+const ch2Controls = ch2Card?.querySelector(".controls");
+if (ch2Canvas && ch2Controls) {
+  const group = document.createElement("div");
+  group.className = "control-group";
+  const toggle = document.createElement("div");
+  toggle.className = "toggle-group";
+  const sepBtn = document.createElement("button");
+  sepBtn.type = "button"; sepBtn.className = "toggle-btn is-active"; sepBtn.textContent = "4 Separate Lines";
+  const oneBtn = document.createElement("button");
+  oneBtn.type = "button"; oneBtn.className = "toggle-btn"; oneBtn.textContent = "1 Shared Line";
+  toggle.append(sepBtn, oneBtn);
+  const slowBtn = document.createElement("button");
+  slowBtn.type = "button"; slowBtn.textContent = "Drop Slow Customer";
+  const reset2 = document.createElement("button");
+  reset2.type = "button"; reset2.textContent = "Reset";
+  group.append(toggle, slowBtn, reset2);
+
+  const readouts2 = document.createElement("div");
+  readouts2.className = "control-readouts";
+  readouts2.innerHTML =
+    '<span class="metric">Avg Wait <output class="readout readout-wide" data-role="avg">—</output></span>' +
+    '<span class="metric">Max Wait <output class="readout readout-wide" data-role="max">—</output></span>';
+  const avgOut = readouts2.querySelector('[data-role="avg"]');
+  const maxOut = readouts2.querySelector('[data-role="max"]');
+  ch2Controls.append(group, readouts2);
+
+  const ch2Sim = new QueueSim(ch2Canvas, {
+    lanes: 4,
+    queueMode: "separate",
+    onUpdate(s) {
+      sepBtn.classList.toggle("is-active", s.queueMode === "separate");
+      oneBtn.classList.toggle("is-active", s.queueMode === "single");
+      avgOut.textContent = fmt(s.avgWait);
+      maxOut.textContent = fmt(s.maxWait);
+    },
+  });
+  sepBtn.addEventListener("click", () => ch2Sim.setQueueMode("separate"));
+  oneBtn.addEventListener("click", () => ch2Sim.setQueueMode("single"));
+  slowBtn.addEventListener("click", () => ch2Sim.triggerSlowCustomer());
+  reset2.addEventListener("click", () => ch2Sim.reset());
+  sims.push(ch2Sim);
+}
+
+// Chapter 3: The Lane-Hopper's Curse
+const ch3Card = document.getElementById("chapter-3");
+const ch3Canvas = ch3Card?.querySelector("canvas.sim");
+const ch3Controls = ch3Card?.querySelector(".controls");
+if (ch3Canvas && ch3Controls) {
+  const reset3 = document.createElement("button");
+  reset3.type = "button"; reset3.textContent = "Reset Run";
+  const readouts3 = document.createElement("div");
+  readouts3.className = "control-readouts";
+  readouts3.innerHTML =
+    '<span class="metric">Switches <output class="readout" data-role="sw">0</output></span>' +
+    '<span class="metric">Your Wait <output class="readout readout-wide" data-role="wait">—</output></span>' +
+    '<span class="metric">Old Lane Beat You <output class="readout readout-wide" data-role="lost">0 / 0</output></span>';
+  const swOut = readouts3.querySelector('[data-role="sw"]');
+  const waitOut = readouts3.querySelector('[data-role="wait"]');
+  const lostOut = readouts3.querySelector('[data-role="lost"]');
+  const takeaway = document.createElement("p");
+  takeaway.className = "sim-takeaway is-visible";
+  takeaway.setAttribute("role", "status");
+  takeaway.setAttribute("aria-live", "polite");
+  ch3Controls.append(reset3, readouts3);
+  ch3Card.appendChild(takeaway);
+
+  const ch3Sim = new QueueSim(ch3Canvas, {
+    lanes: 3,
+    hopperMode: true,
+    onUpdate(s) {
+      swOut.textContent = String(s.switches);
+      waitOut.textContent = fmt(s.yourWait);
+      lostOut.textContent = `${s.oldLaneWon} / ${s.switchChecks}`;
+      takeaway.textContent = s.takeaway;
+    },
+  });
+  reset3.addEventListener("click", () => ch3Sim.reset());
+  sims.push(ch3Sim);
+}
+
+document.querySelectorAll(".chapter-card:not(#chapter-1):not(#chapter-2):not(#chapter-3) canvas.sim").forEach((canvas) => {
   sims.push(new QueueSim(canvas, { label: "Coming in next chapter" }));
 });
 window.waitlineSims = sims;

@@ -241,10 +241,32 @@ canvas.sim.sim-interactive {
   font-weight: 600;
 }
 
-.controls .lane-btn.is-active {
+.controls .lane-btn.is-active,
+.controls .toggle-btn.is-active {
   background-color: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.controls .toggle-group {
+  display: inline-flex;
+  gap: 0;
+}
+
+.controls .toggle-btn:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.controls .toggle-btn:last-child {
+  margin-left: -1px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.controls .toggle-btn.is-active {
+  position: relative;
+  z-index: 1;
 }
 
 .controls button:disabled {
@@ -257,7 +279,8 @@ canvas.sim.sim-interactive {
   color: var(--ink);
 }
 
-.chapter-card > p.sim-reaction {
+.chapter-card > p.sim-reaction,
+.chapter-card > p.sim-takeaway {
   margin: 10px 2px 0;
   min-height: 1.4em;
   font-size: 0.9rem;
@@ -267,8 +290,13 @@ canvas.sim.sim-interactive {
   transition: opacity 220ms ease;
 }
 
-.chapter-card > p.sim-reaction.is-visible {
+.chapter-card > p.sim-reaction.is-visible,
+.chapter-card > p.sim-takeaway.is-visible {
   opacity: 1;
+}
+
+.chapter-card > p.sim-takeaway {
+  color: var(--ink-muted);
 }
 
 /* Footer */
