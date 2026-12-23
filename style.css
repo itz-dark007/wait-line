@@ -242,9 +242,23 @@ canvas.sim.sim-interactive {
 }
 
 .controls .lane-btn.is-active,
-.controls .toggle-btn.is-active {
+.controls .toggle-btn.is-active,
+.controls .preset-btn.is-active {
   background-color: var(--accent-soft);
   border-color: var(--accent);
+  color: var(--accent);
+}
+
+.controls input[type="range"] {
+  width: 112px;
+}
+
+.controls .slider-val {
+  min-width: 3.6ch;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
 
@@ -297,6 +311,128 @@ canvas.sim.sim-interactive {
 
 .chapter-card > p.sim-takeaway {
   color: var(--ink-muted);
+}
+
+.chapter-card > p.sim-takeaway.is-alert {
+  color: var(--accent);
+}
+
+/* Chapters 7 & 8 badges, status, and histogram */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--ink-muted);
+}
+
+.badge-target {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.chapter-card > p.sim-status {
+  margin: 10px 2px 0;
+  min-height: 1.4em;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.chapter-card > p.sim-status.is-pass {
+  color: var(--ink);
+}
+
+.chapter-card > p.sim-status.is-retry {
+  color: var(--accent);
+}
+
+.controls.sandbox-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px 14px;
+  align-items: center;
+}
+
+.controls.sandbox-controls label {
+  justify-content: space-between;
+  font-size: 0.82rem;
+}
+
+.controls.sandbox-controls input[type="range"] {
+  width: 84px;
+}
+
+.controls.sandbox-controls .sandbox-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.histogram {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.hist-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--ink-subtle);
+}
+
+.hist-track {
+  height: 36px;
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px;
+}
+
+.hist-bar {
+  width: 100%;
+  min-height: 2px;
+  background-color: var(--accent);
+  border-radius: 3px;
+}
+
+.hist-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.essay-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.essay-footer a:hover {
+  text-decoration: underline;
 }
 
 /* Footer */
