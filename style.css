@@ -211,6 +211,66 @@ canvas.sim {
   color: var(--ink);
 }
 
+/* Chapter 1 interactive additions */
+canvas.sim.sim-interactive {
+  cursor: pointer;
+}
+
+.control-group,
+.control-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-readouts {
+  gap: 14px;
+}
+
+.metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--ink-subtle);
+}
+
+.readout-wide {
+  min-width: 6ch;
+  font-weight: 600;
+}
+
+.controls .lane-btn.is-active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.controls button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.controls button:disabled:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.chapter-card > p.sim-reaction {
+  margin: 10px 2px 0;
+  min-height: 1.4em;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.chapter-card > p.sim-reaction.is-visible {
+  opacity: 1;
+}
+
 /* Footer */
 .essay-footer {
   padding: 12px 8px 0;
